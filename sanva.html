@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi novia? 💖</title>
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --color-principal: #ff2e7a;
+            --color-secundario: #ff8da1;
+            --blanco-cristal: rgba(255, 255, 255, 0.15);
+            --sombra: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0a1a 0%, #3d102e 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- FONDO ANIMADO --- */
+        .corazones, .brillos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .corazon {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: flotarUp linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes flotarUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .brillo {
+            position: absolute;
+            font-size: 10px;
+            animation: parpadeo 2s ease-in-out infinite;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: var(--blanco-cristal);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px var(--sombra);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 0 0 15px var(--color-principal);
+            margin-bottom: 20px;
+        }
+
+        .texto {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- BOTONES --- */
+        .botones {
+            position: relative;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #si {
+            background: linear-gradient(45deg, var(--color-principal), var(--color-secundario));
+            color: white;
+            z-index: 100;
+        }
+
+        #si:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--color-principal);
+        }
+
+        #no {
+            background: #ffffff;
+            color: #333;
+        }
+
+        .mensaje-no {
+            position: absolute;
+            top: -40px;
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--color-secundario);
+            font-style: italic;
+            display: none;
+        }
+
+        /* --- CAJA DE POEMAS --- */
+        .poema-box {
+            display: none;
+            animation: aparecer 1s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #poemaTexto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            white-space: pre-line; /* Mantiene los saltos de línea */
+        }
+
+        #siguiente {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        #siguiente:hover {
+            background: white;
+            color: var(--color-principal);
+        }
+    </style>
+</head>
+<body>
+
+<div class="corazones"></div>
+<div class="brillos"></div>
+
+<div class="card">
+    <h1 id="titulo">¿Quieres ser mi novia? 💖</h1>
+
+    <div class="texto" id="textoInicial">
+        Desde que llegaste a mi vida todo es más bonito ✨ <br>
+        Me haces sonreír sin razón 💕 <br>
+        Y mi día mejora solo con pensarte ❤️
+    </div>
+
+    <div class="botones" id="botones">
+        <div class="mensaje-no" id="mensajeNo"></div>
+        <button id="si">Sí 💘</button>
+        <button id="no">No 😢</button>
+    </div>
+
+    <div class="poema-box" id="poemaBox">
+        <div id="poemaTexto"></div>
+        <button id="siguiente">Siguiente →</button>
+    </div>
+</div>
+
+<script>
+    const siBtn = document.getElementById("si");
+    const noBtn = document.getElementById("no");
+    const mensajeNo = document.getElementById("mensajeNo");
+    const poemaBox = document.getElementById("poemaBox");
+    const poemaTexto = document.getElementById("poemaTexto");
+    const siguienteBtn = document.getElementById("siguiente");
+    const titulo = document.getElementById("titulo");
+    const textoInicial = document.getElementById("textoInicial");
+    const botones = document.getElementById("botones");
+
+    let sizeSi = 1;
+
+    const frasesNo = [
+        "¿Segura? Mi corazón dice que elijas 'Sí' 💖",
+        "Creo que tu corazón quería decir que sí 🥰",
+        "Prometo hacerte muy feliz 💕",
+        "El destino dice que presiones 'Sí' ✨",
+        "Vamos… dale una oportunidad al 'Sí' ❤️"
+    ];
+
+    const poemas = [
+        `Si el mundo se volviera gris,\ntu risa sería mi color.\nSi el tiempo se detuviera,\nyo elegiría quedarme contigo.\nPorque contigo,\ncada instante se vuelve eterno.`,
+        `Desde que llegaste a mi vida,\ntodo tiene más sentido.\nTu mirada ilumina mis días,\ny tu sonrisa es mi lugar favorito.\nEres esa casualidad\nque quiero convertir en destino.`,
+        `No necesito promesas eternas,\nsolo momentos contigo.\nPorque cada segundo a tu lado,\nes el recuerdo más bonito\nque quiero seguir escribiendo.`,
+        `Tu voz es calma,\ntu abrazo es hogar,\ntu sonrisa es mi paz.\nY si me preguntas qué quiero,\nquiero todo…\npero contigo.`
+    ];
+
+    let index = 0;
+
+    noBtn.addEventListener("click", () => {
+        const containerWidth = card = document.querySelector(".card").offsetWidth;
+        const containerHeight = card = document.querySelector(".card").offsetHeight;
+
+        // Limitar el movimiento dentro de la tarjeta para que no se pierda
+        const maxX = 150; 
+        const maxY = 100;
+
+        const x = (Math.random() - 0.5) * maxX * 2;
+        const y = (Math.random() - 0.5) * maxY * 2;
+
+        noBtn.style.position = "relative";
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+        mensajeNo.style.display = "block";
+        mensajeNo.innerText = frasesNo[Math.floor(Math.random()*frasesNo.length)];
+
+        sizeSi += 0.2;
+        siBtn.style.transform = `scale(${sizeSi})`;
+    });
+
+    siBtn.addEventListener("click", () => {
+        titulo.style.display = "none";
+        textoInicial.style.display = "none";
+        botones.style.display = "none";
+
+        poemaBox.style.display = "block";
+        poemaTexto.innerText = poemas[index];
+    });
+
+    siguienteBtn.addEventListener("click", () => {
+        index = (index + 1) % poemas.length;
+        poemaTexto.innerText = poemas[index];
+    });
+
+    // Generador de corazones flotantes
+    const contenedorCorazones = document.querySelector(".corazones");
+    setInterval(() => {
+        const corazon = document.createElement("span");
+        corazon.innerHTML = "💖";
+        corazon.classList.add("corazon");
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = (4 + Math.random()*4) + "s";
+        contenedorCorazones.appendChild(corazon);
+        setTimeout(() => corazon.remove(), 8000);
+    }, 400);
+
+    // Generador de brillos
+    const contenedorBrillos = document.querySelector(".brillos");
+    setInterval(() => {
+        const brillo = document.createElement("span");
+        brillo.innerHTML = "✨";
+        brillo.classList.add("brillo");
+        brillo.style.left = Math.random() * 100 + "vw";
+        brillo.style.top = Math.random() * 100 + "vh";
+        contenedorBrillos.appendChild(brillo);
+        setTimeout(() => brillo.remove(), 2000);
+    }, 600);
+</script>
+
+</body>
+</html>
